@@ -24,14 +24,17 @@ thresholds, per-tile coverage and wall-clock) and cost_log.json (I8, one stage p
 rewritten after every tile, so a stopped job resumes with the tiles it has (a tile's files
 are written under a temporary name and renamed when complete).
 
-    uv run python scripts/c2_maps.py --job window_2019-2021
-    uv run python scripts/c2_maps.py --job year_2024 --tiles 30NVN,30NVM
-    uv run python scripts/c2_maps.py --job window_2019-2021 --tiles 30NVN --max-chunks 6 \
-        --out /tmp/bench   # timing only
+There is no default model: --run (the sweep run folder holding model_<cfg>.joblib) and
+--results (the rq1_eval results folder with map_head_rule.json) are required for every
+product, so a map never comes from a stale run.
 
---embedding tessera maps the TESSERA B1 model (defaults: run data/tessera/yrwindow_20261010_001411,
-results data/results/B1_tessera, out data/maps_tessera) on the same AEF tile grids, so the
-two products compare pixel by pixel. Each map pixel centre (lon, lat from the AEF tile's
+    uv run python scripts/c2_maps.py --job window_2019-2021 --run RUN --results RESULTS
+    uv run python scripts/c2_maps.py --job year_2024 --tiles 30NVN,30NVM --run RUN --results RESULTS
+    uv run python scripts/c2_maps.py --job window_2019-2021 --tiles 30NVN --max-chunks 6 \
+        --run RUN --results RESULTS --out /tmp/bench   # timing only
+
+--embedding tessera maps a TESSERA model (default out data/maps_tessera) on the same AEF
+tile grids, so the two products compare pixel by pixel. Each map pixel centre (lon, lat from the AEF tile's
 transform, as aoi_sample.py computes them) takes the TESSERA v1.1 dClimate pixel that the
 sweep's point reader gives it (nearest native 10 m pixel of its UTM zone, the zone-seam
 retry, no neighbour substitution; DclimateReader.extract_coords_dense, equal to
@@ -42,12 +45,10 @@ Reads are chunk-run reads from the local mirror (--read-threads, default 8; the 
 on 1 GbE), the next window read while the current one is predicted. The manifest also
 records the per-year embedded share and the bytes read per tile.
 
-    uv run python scripts/c2_maps.py --embedding tessera --job window_2019-2021
+    uv run python scripts/c2_maps.py --embedding tessera --job window_2019-2021 --run RUN --results RESULTS
 
 --embedding olmo (OlmoEarth v1.3, 128 dims) and olmo64 (its first 64 bands) map an
-OlmoEarth model the same way, on the same AEF tile grids. There is no default model for
-them: --run and --results are required (the run folder holding model_<cfg>.joblib and the
-rq1_eval results folder with map_head_rule.json), so a map never comes from a stale run.
+OlmoEarth model the same way, on the same AEF tile grids.
 Each map pixel centre takes the value OlmoStore.extract_coords_multiyear (the sweep's point
 reader) gives it: the pixel of its zone's 10 m grid that contains it, the zone-seam retry,
 a pixel-year with any -128 all zero (olmo_store.OlmoStore.extract_coords_dense, equal value
@@ -94,17 +95,11 @@ import compass_eval as ce  # noqa: E402
 from compass_cost import CostLog  # noqa: E402
 from compass_models import load_model  # noqa: E402
 
-RUN = REPO / "data/aef/yrwindow_20261011_091359"
-RESULTS = REPO / "data/results/B1_aef"
 OUT = REPO / "data/maps"
+# No default run or results: the model is always chosen on the command line.
 DEFAULTS = {
-    "aef": {"run": RUN, "results": RESULTS, "out": OUT},
-    "tessera": {
-        "run": REPO / "data/tessera/yrwindow_20261010_001411",
-        "results": REPO / "data/results/B1_tessera",
-        "out": REPO / "data/maps_tessera",
-    },
-    # No default run or results: the OlmoEarth model is chosen on the command line.
+    "aef": {"run": None, "results": None, "out": OUT},
+    "tessera": {"run": None, "results": None, "out": REPO / "data/maps_tessera"},
     "olmo": {"run": None, "results": None, "out": REPO / "data/maps_olmo"},
     "olmo64": {"run": None, "results": None, "out": REPO / "data/maps_olmo64"},
 }
@@ -635,10 +630,13 @@ def main() -> None:
     ap.add_argument("--job", required=True, choices=JOBS)
     ap.add_argument("--embedding", choices=tuple(DEFAULTS), default="aef")
     ap.add_argument(
-        "--run", type=Path, default=None, help="default per --embedding; required for olmo*"
+        "--run", type=Path, default=None, help="sweep run folder with the model (required)"
     )
     ap.add_argument(
-        "--results", type=Path, default=None, help="default per --embedding; required for olmo*"
+        "--results",
+        type=Path,
+        default=None,
+        help="rq1_eval results folder with map_head_rule.json (required)",
     )
     ap.add_argument("--out", type=Path, default=None, help="default per --embedding")
     ap.add_argument("--tiles", default=None, help="comma list (default: all AEF_TILES)")

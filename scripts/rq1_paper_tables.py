@@ -2855,8 +2855,7 @@ def rq2_confusion_table(e6: dict, e0: dict, src: str, head: str, header: str, d:
         r"relabelled by label source) assigns by majority of its pixels, for the training "
         r"window and the later window. The COLD-CI non-cocoa polygons carry no class, so their "
         r"row and column stand for non-cocoa land in C\^ote d'Ivoire as a whole; the WorldCover "
-        r"samples mix cropland, built-up and bare land. Test-site ids per held-out block are in "
-        r"the released table of test sites.}",
+        r"samples mix cropland, built-up and bare land.}",
         r"\label{tab:rq2-confusion}",
         rf"\begin{{tabular}}{{@{{}}l{'r' * len(classes)}@{{}}}}",
         r"\toprule",

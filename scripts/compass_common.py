@@ -164,7 +164,7 @@ def _opt_str(key: str) -> str | None:
 
 
 GEM_PATH = _opt_str("gem_forest")  # GEM forest; not a source of the paper's v2 runs
-GFC_PATH = _opt_str("gfc2020_path")  # JRC GFC2020 V3, 10m - see download_gfc2020.py
+GFC_PATH = _opt_str("gfc2020_path")  # JRC GFC2020 (V3 in the paper, V4 online), 10m
 FORTY2020_PATH = _opt_str("forty2020_path")  # ForTy2020 forest typology, 10m, tile mosaic
 OSM_CACHE = DATA_PATHS.get("osm_cache", REPO_ROOT / "data" / "osm_urban.gpkg")
 WORLDCOVER_DIR = DATA_PATHS["worldcover_dir"]
@@ -372,7 +372,9 @@ def aef_tile_bounds() -> dict[str, tuple[float, float, float, float]]:
 TILE_XMIN, TILE_XMAX = -9.00, 1.19  # union of AEF_TILES extent (lon)
 TILE_YMIN, TILE_YMAX = 4.51, 9.04  # union of AEF_TILES extent (lat)
 FOREST_CLASS = 1  # GEM-Forest integer for forest (verified at runtime)
-GFC_FOREST_CLASS = 1  # JRC GFC2020 V3 integer for forest (binary map: 0=non-forest, 1=forest)
+GFC_FOREST_CLASS = (
+    1  # JRC GFC2020 (V3 and V4) integer for forest (binary map: 0=non-forest, 1=forest)
+)
 # ForTy 2020 v1.0 (Google DeepMind Forest Typology) is a 5-band uint8 stack of quantised
 # class probabilities, 0-250 per band, 255 = nodata. Bands 1-5: Primary, Naturally
 # Regenerating, Planted (rotation >40 yr), Plantation (rotation <=40 yr, intensively

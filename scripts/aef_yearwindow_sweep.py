@@ -49,8 +49,9 @@ without them reproduces earlier runs and their dataset caches:
     --spec-b1                all of the above with seed 0 and buffer 100 m, plus
                              --coldci-min-background-ha 0.25 --score-cssvd-holdout --pooled;
                              fails before training unless COLD-CI small patches were
-                             dropped, the CSSVD held-out set is non-empty and every CV group
-                             is an H3 cell (A12)
+                             dropped, the CSSVD held-out set is non-empty and every CV
+                             group is an H3 cell; warns instead of failing on CSSVD when the
+                             CSSVD plots are not available (they are not public)
 run_config.json records every option, the seed, the dataset cache path, the held-out cells
 file with its sha256 and the build info (group counts, buffer drops, rule counts).
 
@@ -2232,7 +2233,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         f"--windows {','.join(SPEC_B1_WINDOWS)} (unless given) and --n-forest-neg / "
         f"--n-worldcover-neg {SPEC_B1_N_MAP_NEG:,} (unless given), and fails early unless "
         "COLD-CI small patches were dropped, the CSSVD held-out set is non-empty and every "
-        "CV group is an H3 cell.",
+        "CV group is an H3 cell (it warns instead of failing on CSSVD when the CSSVD plots are "
+        "not available).",
     )
     p.add_argument(
         "--coldci-max-polygons",
@@ -2482,7 +2484,8 @@ def resolve_fit_only(args: argparse.Namespace, build_info: dict) -> dict:
 def check_spec_b1(build_info: dict, data: dict) -> None:
     """B1 asserts (review A12, experiments.yaml base_run.B1.asserts): COLD-CI small
     patches were dropped, the CSSVD held-out set is non-empty, and every training CV
-    group is an H3 cell. Raises SystemExit before any model is trained."""
+    group is an H3 cell. Raises SystemExit before any model is trained. Without the CSSVD
+    plots (not public) an empty CSSVD held-out set only logs a warning."""
     rc = build_info.get("rule_counts", {})
     n_small = int(rc.get("coldci_bg_train_small_dropped", 0)) + int(
         rc.get("coldci_bg_holdout_small_dropped", 0)

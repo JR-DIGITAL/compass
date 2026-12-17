@@ -23,7 +23,7 @@ Optional  : --forest-source selects which product defines the forest half of the
             agroforestry, but a much smaller forest area in this landscape);
             "forty2020" = ForTy2020 forest-typology classes {1,2}
             --use-tcd appends Copernicus LCFM Tree Cover Density 2020 (TCD_PATH,
-            see download_tcd.py) as one extra feature column alongside the AEF
+            see download_tcd2020.py) as one extra feature column alongside the AEF
             embedding, for every mode config. Matching  inference flag:
             aef_predict_tile.py --use-tcd.
             --use-chm likewise appends Meta/WRI CHMv2 canopy height (CHM_PATH) as
@@ -89,10 +89,10 @@ try:
 except FileNotFoundError:
     AEF_PATH = None
 GEM_PATH = cc.GEM_PATH
-GFC_PATH = cc.GFC_PATH  # JRC GFC2020 V3, 10m - see download_gfc2020.py
+GFC_PATH = cc.GFC_PATH  # JRC GFC2020 (V3 in the paper, V4 online), 10m - see download_gfc2020.py
 FORTY2020_PATH = cc.FORTY2020_PATH  # ForTy2020 forest typology, 10m, cocoa-tile mosaic
 DRONE_PATH = cc.DRONE_PATH
-TCD_PATH = cc.TCD_PATH  # Copernicus LCFM Tree Cover Density 2020, 10m - see download_tcd.py
+TCD_PATH = cc.TCD_PATH  # Copernicus LCFM Tree Cover Density 2020, 10m - see download_tcd2020.py
 CHM_PATH = cc.CHM_PATH  # Meta/WRI CHMv2 canopy height, mosaicked to 10m - see mosaic_chm.py
 
 # 30NVN tile extent (lon/lat)
@@ -100,7 +100,7 @@ TILE_XMIN, TILE_XMAX = cc.TILE_XMIN, cc.TILE_XMAX
 TILE_YMIN, TILE_YMAX = cc.TILE_YMIN, cc.TILE_YMAX
 
 FOREST_CLASS = cc.FOREST_CLASS  # GEM-Forest integer for forest (verified at runtime)
-GFC_FOREST_CLASS = cc.GFC_FOREST_CLASS  # JRC GFC2020 V3 integer for forest (binary map)
+GFC_FOREST_CLASS = cc.GFC_FOREST_CLASS  # JRC GFC2020 integer for forest (binary map)
 # ForTy2020 argmax classes counting as forest (0 primary, 1 naturally regenerating)
 FORTY2020_FOREST_CLASSES = cc.FORTY2020_FOREST_CLASSES
 TREE_CROP_CLASS = 2  # excluded from both pools
@@ -282,7 +282,7 @@ _crop_coords = ce.crop_coords
 
 def tcd_lookup(xs: np.ndarray, ys: np.ndarray) -> np.ndarray:
     """(N,) lon/lat -> (N,) Tree Cover Density 2020 values (0-100), via
-    compass_common.raster_lookup_1band. See TCD_PATH / download_tcd.py."""
+    compass_common.raster_lookup_1band. See TCD_PATH / download_tcd2020.py."""
     return cc.raster_lookup_1band(xs, ys, TCD_PATH)
 
 
@@ -525,7 +525,7 @@ def sample_forest_background_coords_gfc(
     n_target: int, excl, country_geom=None, seed: int | None = None
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """--forest-source gfc variant of sample_forest_background_coords: samples from
-    JRC GFC2020 V3 forest-class pixels instead of GEM-Forest. GFC2020 explicitly
+    JRC GFC2020 forest-class pixels instead of GEM-Forest. GFC2020 explicitly
     excludes agroforestry from its forest class, so it's a stricter (and much
     smaller - ~14% vs. GEM-Forest's ~48% of the tile) forest definition.
 
@@ -1738,7 +1738,7 @@ def parse_args() -> argparse.Namespace:
         help="append Copernicus LCFM Tree Cover Density 2020 (TCD_PATH) as an extra feature "
         "alongside the AEF embedding, for every mode config. Experimental "
         "(tcd-feature-experiment branch) - off by default since TCD_PATH isn't populated yet "
-        "on a fresh checkout; requires downloading it first (see download_tcd.py).",
+        "on a fresh checkout; requires downloading it first (see download_tcd2020.py).",
     )
     p.add_argument(
         "--use-chm",

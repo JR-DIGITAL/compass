@@ -30,7 +30,7 @@ OUT = cc.RESULTS_ROOT / "CAPRESSA_plots" / "summary.json"
 
 
 def main() -> None:
-    raw = gpd.read_file(cc.POLY273_PATH)
+    raw = gpd.read_file(cc.require_path("capressa_outlines_gpkg", "CAPRESSA outlines"))
     outlines = gpd.GeoDataFrame(geometry=cc.positives_geometry(raw), crs=raw.crs).to_crs(cc.UTM_CRS)
     cssvd_all = cc.load_cssvd()
     cssvd = cssvd_all[["geometry"]].to_crs(cc.UTM_CRS)

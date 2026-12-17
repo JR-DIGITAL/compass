@@ -1,7 +1,8 @@
 """Export a fitted XGBoost pipeline (model_<config>.joblib of a sweep run) to a portable pair:
 model.json (the native XGBoost booster) and config.json (StandardScaler mean and scale, class
 order, feature count, versions, the sha256 of the joblib, and the fields of the run's
-model_<config>.meta.json when --meta is given: window years, feature layout, thresholds).
+model_<config>.meta.json when --meta is given: window years, feature layout). The map
+thresholds are not part of the export; they are in the paper.
 
 The joblib pickles compass_models.XGBClassifierSafe and loads only with this repository on
 sys.path; the export loads with xgboost and numpy alone (compass_models.load_model, or the

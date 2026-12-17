@@ -317,6 +317,7 @@ dependencies = [
     { name = "rasterio" },
     { name = "scikit-learn" },
     { name = "shapely" },
+    { name = "tqdm" },
     { name = "xgboost" },
     { name = "zarr" },
 ]
@@ -357,8 +358,9 @@ requires-dist = [
     { name = "rasterio" },
     { name = "scikit-learn", specifier = ">=1.8" },
     { name = "shapely" },
-    { name = "torch", marker = "extra == 'cpu'", specifier = "==2.11.0", index = "https://download.pytorch.org/whl/cpu", conflict = { package = "compass", extra = "cpu" } },
-    { name = "torch", marker = "extra == 'cu128'", specifier = "==2.11.0", index = "https://download.pytorch.org/whl/cu128", conflict = { package = "compass", extra = "cu128" } },
+    { name = "torch", marker = "extra == 'cpu'", specifier = "==2.11", index = "https://download.pytorch.org/whl/cpu", conflict = { package = "compass", extra = "cpu" } },
+    { name = "torch", marker = "extra == 'cu128'", specifier = "==2.11", index = "https://download.pytorch.org/whl/cu128", conflict = { package = "compass", extra = "cu128" } },
+    { name = "tqdm", specifier = ">=4.67" },
     { name = "xgboost", specifier = ">=3.4.1" },
     { name = "zarr" },
 ]

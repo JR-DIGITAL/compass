@@ -9,6 +9,9 @@ import sys
 import urllib.request
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import compass_common as cc
+
 TILES = [
     "N03W009",
     "N03W006",
@@ -24,7 +27,7 @@ TILES = [
     "N09E000",
 ]
 BASE_URL = "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map"
-OUT_DIR = Path("data/worldcover")
+OUT_DIR = Path(cc.DATA_PATHS["worldcover_dir"])
 
 
 def _progress(name: str) -> object:

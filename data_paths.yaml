@@ -32,7 +32,7 @@ b1_composition: data/b1_composition.json  # shipped: training-source composition
 kalischek_tiles_dir: data/auxiliary/kalischek_tiles  # kalischek_to_tiles.py
 kalischek_prob_vrt: data/auxiliary/kalischek_prob_4326_10m.vrt  # Kalischek et al. 2023 probability map (Earth Engine export)
 hansen_dir: data/auxiliary/hansen_gfc_v1.12  # download_hansen_gfc.py
-gfc2020_path: data/auxiliary/JRC_GFC2020_V3_N10_W10.tif  # download_gfc2020.py
+gfc2020_path: data/auxiliary/JRC_GFC2020_V4_N10_W10.tif  # download_gfc2020.py
 tcd2020_vrt: data/auxiliary/tcd2020/tcd_2020_aoi.vrt  # download_tcd2020.py (env CDSE_USERNAME, CDSE_PASSWORD)
 osm_cache: data/auxiliary/osm_urban.gpkg  # written on first use
 boundaries_dir: data/auxiliary/boundaries  # geoBoundaries ADM1 (CIV, GHA) and ADM0 of the neighbours, for fig_overview_v2.py

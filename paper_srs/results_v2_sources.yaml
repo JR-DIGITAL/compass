@@ -2,7 +2,9 @@
 # run as `uv run python scripts/rq1_paper_tables.py v2` from the repository root). Every path
 # is explicit; null marks a product as not available (its macros read \rqNotAvailable). Paths
 # are relative to root (results) or maps_root (c2_maps jobs); --root and --maps-root override
-# both. The folder names are those of the paper's results tree. Release 1.0 ships the code
+# both. The folder names are those of the paper's results tree: a prefix h200_ marks results
+# computed on the GPU server, and letter codes such as GS, GH, GT4, XG or AG are run labels;
+# the key above each entry says which paper result it feeds. Release 1.0 ships the code
 # only; the aggregated result files are planned for a later release.
 version: 2
 root: data/results
