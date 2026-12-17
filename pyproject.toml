@@ -1,0 +1,137 @@
+[project]
+name = "compass"
+version = "1.0.0"
+description = """\
+  Code of the paper on cocoa mapping in Côte d'Ivoire and Ghana with geospatial foundation model embeddings \
+  (AlphaEarth Foundations, TESSERA, OlmoEarth).\
+  """
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [
+  { name = "JOANNEUM RESEARCH Forschungsgesellschaft mbH" },
+]
+requires-python = ">=3.13"
+classifiers = [
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+]
+dependencies = [
+  "geopandas",
+  "geotessera",
+  "h3>=4.5",
+  "matplotlib>=3.10.9",
+  "numba>=0.67",
+  "numpy",
+  "obstore",
+  "osmnx>=2.1",
+  "pyproj",
+  "pyyaml>=6.0.3",
+  "rasterio",
+  "scikit-learn>=1.8",
+  "shapely",
+  "xgboost>=3.4.1",
+  "zarr",
+]
+# torch is needed only for the MLP comparison classifier: pick one of the two extras
+# (the paper's runs used torch 2.11.0 with CUDA 12.8)
+optional-dependencies.cpu = [
+  "torch==2.11",
+]
+optional-dependencies.cu128 = [
+  "torch==2.11",
+]
+optional-dependencies.tune = [
+  "optuna>=5",
+]
+
+[dependency-groups]
+dev = [
+  "pre-commit>=4.3",
+  "pytest>=9.1.1",
+  "ruff>=0.14.1",
+  "ty>=0.0.1a23",
+]
+
+[tool.uv]
+sources.geotessera = { git = "https://github.com/ucam-eo/geotessera.git", tag = "v0.11.0" }
+sources.torch = [
+  { index = "pytorch-cpu", extra = "cpu" },
+  { index = "pytorch-cu128", extra = "cu128" },
+]
+index = [
+  { name = "pytorch-cpu", url = "https://download.pytorch.org/whl/cpu", explicit = true },
+  { name = "pytorch-cu128", url = "https://download.pytorch.org/whl/cu128", explicit = true },
+]
+package = false
+conflicts = [ [ { extra = "cpu" }, { extra = "cu128" } ] ]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+# copies of the run scripts of supplementary checks, kept close to the code as it ran
+extend-exclude = [
+  "scripts/supplement/c1_build_local",
+  "scripts/supplement/r4_common_sites.py",
+  "scripts/supplement/r5_aef_halfpixel",
+  "scripts/supplement/r13_worldcover_classes",
+]
+force-exclude = true
+lint.extend-select = [
+  "ANN",  # flake8-annotations
+  "B",    # flake8-bugbear
+  "C4",   # flake8-comprehensions
+  "EXE",  # flake8-executable
+  "FA",   # flake8-future-annotations
+  "FLY",  # flynt
+  "FURB", # refurb
+  "G",    # flake8-logging-format
+  "I",    # isort
+  "ISC",  # flake8-implicit-str-concat
+  "LOG",  # flake8-logging
+  "PERF", # Perflint
+  "PGH",  # pygrep-hooks
+  "PIE",  # flake8-pie
+  "PT",   # flake8-pytest-style
+  "PYI",  # flake8-pyi
+  "RET",  # flake8-return
+  "RSE",  # flake8-raise
+  "RUF",
+  "SIM",  # flake8-simplify
+  "SLOT", # flake8-slots
+  "TCH",  # flake8-type-checking
+  "TRY",  # tryceratops
+  "UP",   # pyupgrade
+  "W",    # pycodestyle warnings
+]
+lint.ignore = [
+  "ANN401",
+  "COM812",
+  "COM819",
+  "D206",
+  "D300",
+  "E111",
+  "E114",
+  "E117",
+  "PT012",
+  "Q000",
+  "Q001",
+  "Q002",
+  "Q003",
+  "RET505",
+  "RET506",
+  "RUF005",
+  "SIM108",
+  "TRY003",
+  # https://docs.astral.sh/ruff/formatter/#conflicting-lint-rules
+  "W191",
+]
+lint.extend-per-file-ignores."scripts/**" = [
+  "ANN001",
+  "ANN201",
+]
+lint.extend-per-file-ignores."tests/**" = [
+  "ANN001",
+  "ANN201",
+]

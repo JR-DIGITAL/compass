@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "compass: cocoa mapping with geospatial foundation model embeddings"
+type: software
+license: MIT
+repository-code: "https://github.com/JR-DIGITAL/compass"
+version: 1.0.0
+authors:
+  - family-names: Kristen
+    given-names: Harald
+    affiliation: JOANNEUM RESEARCH Forschungsgesellschaft mbH
+  - family-names: Medl
+    given-names: Juliane
+    affiliation: JOANNEUM RESEARCH Forschungsgesellschaft mbH
+  - family-names: Kulmer
+    given-names: Daniel
+    affiliation: JOANNEUM RESEARCH Forschungsgesellschaft mbH
+  - family-names: Kouacou
+    given-names: Koimé-Simon
+    affiliation: Beetle ForTech GmbH
+preferred-citation:
+  type: article
+  status: submitted
+  title: "Low-cost cocoa mapping in Côte d'Ivoire and Ghana with geospatial foundation model embeddings"
+  journal: "Science of Remote Sensing"
+  year: 2026
+  authors:
+    - family-names: Kristen
+      given-names: Harald
+    - family-names: Medl
+      given-names: Juliane
+    - family-names: Kulmer
+      given-names: Daniel
+    - family-names: Kouacou
+      given-names: Koimé-Simon

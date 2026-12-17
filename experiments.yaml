@@ -1,0 +1,39 @@
+# Experiment specification of the paper, stripped to the keys the scripts read: the spec
+# version, the training, forward and ceiling windows, the heads, the map-head rule, the
+# young-farm filter, the wording rule of the Kalischek comparison, provenance files and tiles.
+# Code comments that cite other keys (I1, rq1_temporal.T3, split.*, ...) refer to the full
+# design spec of the study, which is not part of this release.
+
+version: 2
+
+headline_claim:
+  kalischek_wording_rule: # paired difference intervals at matched area, on the same draws
+    detection: paired interval of (ours minus Kalischek) detection on field-set cocoa units
+    commission: paired interval of (ours minus Kalischek) called-cocoa rate on the Ghana other-land-use units
+    comparable: both intervals include zero
+    higher_on_these_units: detection excludes zero in our favour and commission does not exclude zero against us
+    lower_on_these_units: otherwise
+    never: "better map"
+    offset_stated: their Oct 2018-Dec 2021 composite vs our 2019-2021 window; both scored on 2024/25 Ghana farms
+    sentences_fixed_before_numbers: true
+
+provenance:
+  aef_manifest: data/results/aef_manifest.json # one line per AEF tile-year (source, size, checksum, pixel size, origin); its hash goes into every result
+  holdout_cells: data/holdout_cells.json # the H3 resolution-6 ids of the held-out cells; every run reads them
+
+data:
+  tile_duplicates: {29PQJ: 29NQJ} # same box in the study area and byte-identical AEF files (Sentinel-2 grid quirk at the 8 N band boundary); every per-tile loop, sample and map uses the 43 distinct tiles
+
+protocol:
+  training_window: [2019, 2020, 2021] # three years concatenated, 192 dims (AEF) / 384 (TESSERA, OlmoEarth)
+  forward_windows: [[2020, 2022], [2021, 2023], [2022, 2024], [2023, 2025]]
+  ceiling_window: [2023, 2025] # train and test on the last window
+  heads: [lr, rf, xgb, mlp]
+  map_head_rule:
+    metric: pixel AUROC on the Ghana field set (farms plus other-land-use points, held-out cells), forward window 2023-2025
+    candidates: [lr, rf, xgb] # the MLP never makes a map
+    tie: if the paired 95 percent interval of the difference between the top two includes zero, the cheaper head by the predict cost wins
+  young_farm_filter: # diagnostic, never changes a headline number
+    flag: at least 10 percent of the polygon area in Hansen loss pixels dated after the map window, with treecover2000 >= 30 percent
+    reported_as: separate row with the flagged units removed; share of training Ghana farms flagged after 2021 printed
+    limits_stated: Hansen v1.12 ends 2024; loss on tree cover only; COLD-CI labels are two to four years older than the 2023-2025 imagery they are scored on

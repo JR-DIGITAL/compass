@@ -1,0 +1,43 @@
+{
+ "cache": "bin_yrwindow_years2019-2020-2021-2022-2023-2024-2025_hf0.2_forty2020_cwbalanced_regionall_cbgmin0.25_cssvdho_seed0_h3grp_xbuf100_exdp_mapho_cellsd7e43cac_dedup_scheme411d3173.npz",
+ "n_rows": 4020320,
+ "rows": {
+  "cocoa": {
+   "coldci": 1364388,
+   "cssvd": 231971,
+   "ghana_farm": 623431
+  },
+  "background": {
+   "coldci": 1365474,
+   "forest": 169881,
+   "ghana_point": 41666,
+   "worldcover": 223509
+  }
+ },
+ "units": {
+  "cocoa": {
+   "coldci": 4914,
+   "cssvd": 557,
+   "ghana_farm": 16979
+  },
+  "background": {
+   "coldci": 4913,
+   "forest": 13523,
+   "ghana_point": 13001,
+   "worldcover": 30099
+  }
+ },
+ "shares": {
+  "cocoa": {
+   "coldci": 0.6146473315043315,
+   "cssvd": 0.10450132670207542,
+   "ghana_farm": 0.2808513417935931
+  },
+  "background": {
+   "coldci": 0.7583733678416911,
+   "forest": 0.09435055233736733,
+   "ghana_point": 0.02314096404947432,
+   "worldcover": 0.1241351157714673
+  }
+ }
+}

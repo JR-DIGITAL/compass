@@ -1,0 +1,273 @@
+# Sources of paper_srs/results_v2.tex and paper_srs/tables_v2/ (scripts/paper_tables_v2.py,
+# run as `uv run python scripts/rq1_paper_tables.py v2` from the repository root). Every path
+# is explicit; null marks a product as not available (its macros read \rqNotAvailable). Paths
+# are relative to root (results) or maps_root (c2_maps jobs); --root and --maps-root override
+# both. The folder names are those of the paper's results tree. Release 1.0 ships the code
+# only; the aggregated result files are planned for a later release.
+version: 2
+root: data/results
+maps_root: data/maps
+drop_classes: [galamsey]
+reference_share: 0.3164
+
+main:
+  gs:
+    aef: h200_g/GS_aef
+    tessera: h200_g/GS_tessera
+    olmo: h200_g/GS_olmo
+    olmo64: h200_g/GS_olmo64
+  pairs:
+    primary: [aef-tessera, aef-olmo, tessera-olmo]  # Holm family
+    extra: [aef-olmo64]  # descriptive
+    robust: [PG_robust_x5g, PG_robust_olmo64_x5g]  # rerun 2026-11-24 with the G-run distances (X5_G); PG_robust used X5_distance_v4
+    pair_files:
+      aef-tessera: PG_aef_tessera
+      aef-olmo: PG_olmo_aef
+      tessera-olmo: PG_olmo_tessera
+      aef-olmo64: PG_olmo64_aef
+
+mem_map_fit:  # peak memory of the lean map-classifier refit (x2_transfer --subsets both --lean), MEM_v2 2026-12-16: all three on the workstation from local disk, with the loader that releases cache pages (training_window.release_rows); earlier MEM_both_<p> runs kept the pages (106 GiB OlmoEarth)
+  aef: MEM_v2/MEM_both_aef
+  tessera: MEM_v2/MEM_both_tessera
+  olmo: MEM_v2/MEM_both_olmo
+seed_spread: SEEDS_single_fits/seed_spread.json  # head seeds 0-2 of the RQ3 one-country and RQ4 ablation models (seed_spread_single_fits.py, 2026-12-16; seeds 1-2 of TESSERA/OlmoEarth from the server)
+seeds:
+  aef: G_aef_seeds.json
+  tessera: h200_gseeds/G_tessera_seeds.json
+  olmo: h200_gseeds/G_olmo_seeds.json
+  olmo64: null  # no head-seed runs for the 64-d slice
+seeds_base0:  # seed 0 of the G seed series (guard: the XG base model's COLD-CI predictions)
+  aef: G_aef
+  tessera: h200_g/G_tessera
+  olmo: h200_g/G_olmo
+  olmo64: null
+
+run_configs:  # the fitted runs behind GS / GH (sampling set-up, weighting shares before the mining drop)
+  aef: h200_gh/runs/aef/yrwindow_20261101_054601_drop-galamsey/run_config.json
+  tessera: h200_gh/runs/tessera/yrwindow_20261101_054822_drop-galamsey/run_config.json
+  olmo: h200_gh/runs/olmo/yrwindow_20261101_070058_drop-galamsey/run_config.json
+  olmo64: null  # the 64-d slice of the OlmoEarth run; its run config is not in h200_gh
+
+# Dataset-build logs of the GS caches (aef_yearwindow_sweep --build-only on the workstation): counts
+# the builds wrote only to their logs (read limit, within-source buffer, cell edge, WorldCover
+# quota per class). The cache file name in each log must equal build_info.cache_key; SHA256
+# checked. olmo64 was derived from the OlmoEarth cache (no build of its own).
+build_logs:
+  aef:
+    path: build_logs/c3x_aef_build.log
+    sha256: 535b1a0bf23f45e5c95c8df7acf3fce8a7d55f67cba78a4a78386ada56bd192e
+  tessera:
+    path: build_logs/c3o_tessera_build.log
+    sha256: 94e08039afa842c668bd4eb6f94fe2f2b0a2b80bdd0bccbcdbce7598c3fb4745
+  olmo:
+    path: build_logs/c3o_olmo_build.log
+    sha256: c749a2fd3ce8da70c5ae4b766f7167fc2bfb884edaaaa2abab7f6620d7fc8204
+  olmo64: null
+
+# Summary of the study-area sample (scripts/aoi_sample.py; the npz has the aoi_sample_sha256
+# of the GS AEF run, 51d5d0c7...): tile-overlap partition and the nodes it dropped. SHA256
+# checked.
+aoi_sample_json:
+  path: aoi_sample_aef_2019-2025.json
+  sha256: 36e14406d977e056f8497908c324bf5b9f0956c31915cf5d318494fff33404b4
+
+heads:
+  aef: h200_gh/results/GH_aef
+  tessera: h200_gh/results/GH_tessera
+  olmo: h200_gh/results/GH_olmo
+
+upper:
+  aef: h200_gt4/results/GT4_aef
+  tessera: h200_gt4/results/GT4_tessera
+  olmo: h200_gt4/results/GT4_olmo
+
+sensitivity:
+  S:  # with mining sites, weighted
+    runs:
+      aef: h200_s/S_aef
+      tessera: h200_s/S_tessera
+      olmo: h200_s/S_olmo
+      olmo64: h200_s/S_olmo64
+    robust: PS_robust
+  SU:  # with mining sites, unweighted
+    runs:
+      aef: h200_s/SU_aef
+      tessera: h200_s/SU_tessera
+      olmo: h200_s/SU_olmo
+      olmo64: null
+    robust: PSU_robust
+
+rq3:
+  aef: h200_xg/XG_aef
+  tessera: h200_xg/XG_tessera
+  olmo: h200_xg/XG_olmo
+
+rq4:
+  aef: h200_ag/AG_aef
+  tessera: h200_ag/AG_tessera
+  olmo: h200_ag/AG_olmo
+
+maps:
+  jobs:  # relative to maps_root; each product at its own thresholds
+    aef: aef_gh  # c2_maps with the GH_aef model, both windows (2026-12-15/16)
+    tessera: tessera_gh
+    olmo: olmo_gh
+  # scripts/map_aoi_shares.py on the jobs above (study-area pixels, duplicate tile dropped);
+  # MapAoi_G3 (2026-12-16) adds AEF, TESSERA and OlmoEarth counts identical to MapAoi_G
+  aoi_shares: MapAoi_G3
+
+# O4 seam correction of the 2023-2025 OlmoEarth map (scripts/o4_seam_fix.py), relative to
+# maps_root: the share of map pixels on an inference-window edge (rqMapOlmo...SeamPxShare)
+seam_fix: olmo_gh_o4/window_2023-2025/o4_report.json
+# OlmoEarth inference windows over the map tiles with and without the 48 px margin, per year,
+# from Ai2's provenance tables (scripts/o4_margin_counts.py, fetched 2026-11-25, sha256 of each
+# parquet inside), relative to root (rqMapOlmoMargin...). The JSON was written before the script
+# was committed: its git_commit lacks the script, script_sha256 identifies it.
+seam_margin: O4_margin/o4_margin_counts.json
+# Site AUROC inside vs outside the 0.5 degree UTM strip (AEF mosaic seams), GS runs, COLD-CI set
+# (scripts/utm_strip_check.py, 2026-11-25; draws fingerprint checked against the GS run JSON).
+utm_strip_check: UTM_strip/utm_strip_check.json
+# AEF half-pixel georeferencing, evaluation side (scripts/supplement/r5_aef_halfpixel/).
+aef_halfpixel: R5_aef_halfpixel/paired.json
+# ForTy forest and WorldCover training rows outside the AEF tiles per product (scripts/sampling_outside_tiles.py, 2026-11-25)
+outside_tiles: R14_outside_tiles/outside_tiles.json
+# Shared target share set on TESSERA's valid sample pixels, shown with the AEF and OlmoEarth base models (scripts/tessera_share_effect.py, 2026-11-25)
+tessera_share: R15_tessera_share/tessera_share_effect.json
+
+aef_only:  # AEF downstream on the AEF GH run (RQ2, X5)
+  kband: Kband_G
+  yft: YFT_G
+  e4: E4_G
+  t3: T3_G
+  e2: E2_G
+  x5: X5_G
+
+ref_heads:  # scripts/ref_heads.py: tuned LR and kNN, paired with the run's xgb / lr (same draws)
+  lr_knn:  # tuned LR (C 1e-4..100) and kNN with k 5-50 (kNN chosen at the edge: note only)
+    own:  # GH units
+      aef: h200_rh/RH_aef
+      tessera: h200_rh/RH_tessera
+      olmo: h200_rh/RH_olmo
+    common:  # GS common units, shared matched-area share
+      aef: h200_rh/RHS_aef
+      tessera: h200_rh/RHS_tessera
+      olmo: h200_rh/RHS_olmo
+  knn_wide:  # kNN with k 5-200, the main kNN row (evaluation only, never a map head)
+    own:
+      aef: h200_rk/RHK_aef
+      tessera: h200_rk/RHK_tessera
+      olmo: h200_rk/RHK_olmo
+    common:
+      aef: h200_rk/RHKS_aef
+      tessera: h200_rk/RHKS_tessera
+      olmo: h200_rk/RHKS_olmo
+
+ref_extra:  # revision 2026-11-24, scripts/ref_heads.py, server CPU/GPU
+  rhd_aef: h200_rv/RHD_aef  # tuned LR on the dequantised AEF embedding, own units (--dequantise-aef)
+  mlp_common:  # MLP comparison classifier, common units, paired with xgb (CPU, 8 threads, server)
+    aef: h200_rv/RMS_aef
+    tessera: h200_rv/RMS_tessera
+    olmo: h200_rv/RMS_olmo
+  mlp_common_hs1:  # the same MLP with head seed 1 (init, dropout, early-stopping group draw)
+    aef: h200_rv/RMS_aef_hs1
+    tessera: h200_rv/RMS_tessera_hs1
+    olmo: h200_rv/RMS_olmo_hs1
+  mlp_common_hs2:  # head seed 2, same as hs1 otherwise (server CPU, 2026-11-25)
+    aef: h200_rv/RMS_aef_hs2
+    tessera: h200_rv/RMS_tessera_hs2
+    olmo: h200_rv/RMS_olmo_hs2
+
+e4m:  # scripts/e4m_kalischek_maps.py: released OlmoEarth map vs the Kalischek map on E4's pixels
+  olmo: E4M_olmo
+  # TESSERA map (tessera_gh, not released) on the same pixels and draws, 2026-12-15
+  tessera: E4M_tessera
+
+r6: R6_head_pairs  # scripts/r6_head_pairs.py: product differences per classifier (common units)
+# R6 with AEF dequantised (r6_head_pairs.py --heads lrtuned_deq,knn_deq; AEF runs h200_rd/RHDS_aef,
+# RHKDS_aef from ref_heads.py --dequantise-aef; TESSERA and OlmoEarth as in R6)
+r6d: R6D_head_pairs
+
+operating:  # O2, scripts/operating_threshold.py
+  pi: O2/pi.json
+  t_op:
+    aef: O2/t_op_aef.json
+    tessera: O2/t_op_tessera.json
+    olmo: O2/t_op_olmo.json
+  eval:  # own units, GH draws
+    aef: O2/eval_aef
+    tessera: O2/eval_tessera
+    olmo: O2/eval_olmo
+  maps: O2/maps_g3.json  # AOI shares of the t_op maps (all three; TESSERA, OlmoEarth counts as in O2/maps)
+  update:  # O2U, scripts/u1_operating.py: the U1 models at their own t_op (2023-2025 sets)
+    aef: O2U/aef
+    tessera: O2U/tessera
+    olmo: O2U/olmo
+
+curves: O1  # scripts/o1_curves.py on the GS runs; o1_curves_sites.pdf goes to figures_v2/
+
+update:  # U1, scripts/u1_yearly_update.py; null until the product's run is complete
+  aef: h200_u1/U1_aef
+  tessera: h200_u1/U1_tessera
+  olmo: h200_u1/U1_olmo
+
+# The cost checks of paper_tables_v2.py expect the host fields of cost.json to read "server" and
+# "workstation" (COST_SERVER, COST_WORKSTATION); released result files carry these names.
+cost: C1_G3  # C1, scripts/c1_cost_table.py on the G set-up (cost.json); C1_G3 (2026-12-16) adds the
+  # AEF maps and new map samples of all three products (README there)
+# the training-data build timed on the local disk (2026-12-16): three sample tiles x 7 years per
+# product, scaled stage by stage to the full build (scale_build.py; README in that folder)
+build_local: C1_build_local_20261215/build_local_scaled_r4.json
+
+# Re-analyses of the GS runs made for the 2026-11-16 revision (scripts/supplement/).
+# R13: WorldCover test sites called cocoa per WorldCover class (r13_worldcover_classes/,
+# README in the folder); its all-WorldCover and forest site rates must equal the GS files.
+r13: R13_worldcover_classes
+# R4: RQ4 share models (AG) rescored on the GS common field-set sites, paired with the base
+# models (scripts/r4_common_sites.py, README in the folder).
+r4: R4_common_sites
+# CAPRESSA plot outlines (only in the 1 km exclusion mask) and the CSSVD coordinate source
+# (scripts/supplement/capressa_plots_summary.py, summary.json in the folder).
+capressa: CAPRESSA_plots
+# Replanting dates of the Ghana farms, Replant_Fr of the CERSGIS clip (label dates against the
+# 2019-2021 window; scripts/supplement/ghana_replant_summary.py, summary.json with the clip's SHA256).
+ghana_replant: GHANA_replant
+# The held-out H3 cells of the GS runs (the file data/holdout_cells.json of this repository;
+# SHA256 = holdout_cells_hash of the runs), for the median block area.
+holdout_cells:
+  path: HOLDOUT_cells/holdout_cells.json
+  sha256: 2d5bf9bab1e7275db61bdb7b79b486a83cc31dce88c23f0c5097408b3aa01251
+# R5: XGBoost retrained on 2023-2025 (GT4) minus the 2019-2021 model applied to 2023-2025 (GH),
+# site AUROC, own test sites, paired cluster bootstrap with the stored draws
+# (scripts/supplement/r5_retrain_pairs.py; r5_result.json holds the inputs with SHA256).
+r5: R5_retrain_pairs
+# Appendix D: change at the Ghana point labels (AEF centre pixel, 15-NN on the 2025 embeddings
+# applied to 2019-2025), output of scripts/supplement/galamsey_change_analyse.py. SHA256 checked.
+galamsey_change:
+  path: galamsey_change/analyse_centre.txt
+  sha256: 3d1f245afd8e20d4b21682e991982be791538670a8edee3cb93fdc127d28eb01
+# Outcome of the source-weighting rule (Methods, Appendix A "Source weights"): the pre-run
+# ablation C3-a, scripts/l_ablation.py on the server, 2026-10-30, AEF base run
+# yrwindow_20261030_013606 (C3x_aef), mining sites still in training and evaluation, head seed 0,
+# 2,000 cluster-bootstrap draws; config w_b1shares:xgb against base:xgb (unweighted). SHA256
+# checked. Macros rqSetupWeightRuleAefSiteGhanaDelta{,Lo,Hi}.
+weighting_rule:
+  path: c3a/ablation_result.json
+  sha256: 1f429abe400915ba4d566e5bb672a0eff023ce0288cbac7871737c5ccd003312
+# Pooled-year models against the stacked model (supplement; check of 2026-12-09). results,
+# under root: scripts/supplement/pooled_years_sites.py,
+# pooled_years_obs_counts.py and pooled_years_obs_flicker.py (GH unit tables and result files,
+# TESSERA v1.1 dClimate observation counts). figure: figures_v2/pooled_years_zoom.pdf
+# (scripts/pooled_years_fig.py): zoom window of the maps_zoom figure (sites.json and the cached
+# EOxCloudless 2021 tiles of E7_v2_kaltitle, under root) and the maps under maps_root (pooled-year
+# maps from scripts/supplement/pooled_years_maps.py; stacked AEF from the check, TESSERA and OlmoEarth the
+# paper maps).
+pooled_years:
+  results: POOLED_years
+  figure:
+    window: rubber
+    sites: E7_v2_kaltitle/sites.json
+    basemap_tiles: E7_v2_kaltitle/basemap_tiles
+    maps:
+      aef: {stacked: aef_gh/window_2019-2021, years: pooled_check_20261209/aef}  # aef_gh since 2026-12-16; its tiles 29NRG, 30NXM equal the pooled_check stacked map pixel for pixel
+      tessera: {stacked: tessera_gh/window_2019-2021, years: pooled_check_20261209/tessera}
+      olmo: {stacked: olmo_gh/window_2019-2021, years: pooled_check_20261209/olmo}
