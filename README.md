@@ -7,7 +7,7 @@ This repository holds the code of the paper
 
 > **Low-cost cocoa mapping in Côte d'Ivoire and Ghana with geospatial foundation model
 > embeddings**<br>
-> Harald Kristen, Juliane Medl, Daniel Kulmer, Koimé-Simon Kouacou<br>
+> Harald Kristen, Juliane Medl, Daniel Kulmer, Koimé-Simon Kouacou, Janik Deutscher<br>
 > Submitted to *Science of Remote Sensing*. Preprint: [arXiv:XXXX.XXXXX](https://arxiv.org/abs/XXXX.XXXXX)
 
 The paper maps cocoa plantations at 10 m in Côte d'Ivoire and Ghana (the land of both countries
@@ -214,7 +214,7 @@ If you use this code, please cite the paper (also in `CITATION.cff`):
 ```bibtex
 @article{kristen2026cocoa,
   title   = {Low-cost cocoa mapping in C{\^o}te d'Ivoire and Ghana with geospatial foundation model embeddings},
-  author  = {Kristen, Harald and Medl, Juliane and Kulmer, Daniel and Kouacou, Koim{\'e}-Simon},
+  author  = {Kristen, Harald and Medl, Juliane and Kulmer, Daniel and Kouacou, Koim{\'e}-Simon and Deutscher, Janik},
   journal = {Science of Remote Sensing},
   note    = {Submitted. Preprint: arXiv:XXXX.XXXXX},
   year    = {2026}

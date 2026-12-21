@@ -18,6 +18,9 @@ authors:
   - family-names: Kouacou
     given-names: Koimé-Simon
     affiliation: Beetle ForTech GmbH
+  - family-names: Deutscher
+    given-names: Janik
+    affiliation: JOANNEUM RESEARCH Forschungsgesellschaft mbH
 preferred-citation:
   type: article
   status: submitted
@@ -33,3 +36,5 @@ preferred-citation:
       given-names: Daniel
     - family-names: Kouacou
       given-names: Koimé-Simon
+    - family-names: Deutscher
+      given-names: Janik
